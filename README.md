@@ -14,16 +14,21 @@
 
 <img src="assets/jornada.svg" alt="marcos importantes: graduação, iniciação científica, certificação oracle one g9 data science, estágio em dados (atual), certificação aws e formatura" width="100%">
 
-<table align="center">
-<tr>
-<td width="50%"><a href="https://github.com/d-olivr/[REPO-TUTOR-INTELIGENTE]"><img src="assets/projeto-1.svg" alt="projeto tutor inteligente: iniciação científica com dados do sigaa/ufrrj em python, scikit-learn, pandas e google colab" width="100%"></a></td>
-<td width="50%"><a href="https://github.com/d-olivr/[REPO-TELECOM-X]"><img src="assets/projeto-2.svg" alt="projeto telecom x: análise e modelagem preditiva de churn em python, pandas, scikit-learn, matplotlib e seaborn" width="100%"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="https://github.com/d-olivr/[REPO-STEAM-ANALISIS]"><img src="assets/projeto-3.svg" alt="projeto steam analisis: atributos de jogos associados a avaliações positivas em python, pytorch e keras" width="100%"></a></td>
-<td width="50%"><a href="https://github.com/d-olivr/[REPO-ALURASTORE]"><img src="assets/projeto-4.svg" alt="projeto alurastore: desempenho de 4 lojas em python, pandas, matplotlib e jupyter" width="100%"></a></td>
-</tr>
-</table>
+ <div align="center">
+  <a href="https://github.com/d-olivr/[REPO-TUTOR-INTELIGENTE]">
+    <img src="assets/projeto-1.svg" width="49%" alt="Projeto Tutor Inteligente">
+  </a>
+  <a href="https://github.com/d-olivr/[REPO-TELECOM-X]">
+    <img src="assets/projeto-2.svg" width="49%" alt="Projeto Telecom X">
+  </a>
+  <br>
+  <a href="https://github.com/d-olivr/[REPO-STEAM-ANALISIS]">
+    <img src="assets/projeto-3.svg" width="49%" alt="Projeto Steam Analisis">
+  </a>
+  <a href="https://github.com/d-olivr/[REPO-ALURASTORE]">
+    <img src="assets/projeto-4.svg" width="49%" alt="Projeto AluraStore">
+  </a>
+</div>
 
 <img src="assets/heatmap.svg" alt="mapa de calor de contribuições do github no último ano, com total, sequências, dia mais ativo, commits, pull requests, repositórios e estrelas" width="100%">
 
