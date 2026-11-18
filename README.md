@@ -1,1 +1,34 @@
-# profile-v2
+<div align="center">
+
+<img src="assets/banner.svg" alt="janela do bloco de notas com o nome d-olivr, estudante de ciência da computação na ufrrj" width="100%">
+
+<img src="https://komarev.com/ghpvc/?username=d-olivr&label=VISITAS&color=98B850&style=for-the-badge" alt="contador de visitas do perfil">
+
+<img src="assets/typing.svg" alt="prompt de comando digitando e apagando frases de apresentação da d-olivr" width="100%">
+
+<img src="assets/ficha.svg" alt="propriedades do sistema: d-olivr, ciência da computação na ufrrj, foco em dados, machine learning e engenharia, brasil" width="100%">
+
+<img src="assets/arsenal.svg" alt="janela tech stack com ícones pixelados das tecnologias: linguagens, data e analytics, machine learning, engenharia e cloud" width="100%">
+
+<img src="assets/tecnologias.svg" alt="área de trabalho com ícones: python, go, c, java, html, css, javascript, pandas, numpy, power bi, scikit-learn, pytorch, langchain, keras, docker, git, sql, mysql, databricks" width="100%">
+
+<img src="assets/jornada.svg" alt="marcos importantes: graduação, iniciação científica, certificação oracle one g9 data science, estágio em dados (atual), certificação aws e formatura" width="100%">
+
+<table align="center">
+<tr>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-TUTOR-INTELIGENTE]"><img src="assets/projeto-1.svg" alt="projeto tutor inteligente: iniciação científica com dados do sigaa/ufrrj em python, scikit-learn, pandas e google colab" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-TELECOM-X]"><img src="assets/projeto-2.svg" alt="projeto telecom x: análise e modelagem preditiva de churn em python, pandas, scikit-learn, matplotlib e seaborn" width="100%"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-STEAM-ANALISIS]"><img src="assets/projeto-3.svg" alt="projeto steam analisis: atributos de jogos associados a avaliações positivas em python, pytorch e keras" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-ALURASTORE]"><img src="assets/projeto-4.svg" alt="projeto alurastore: desempenho de 4 lojas em python, pandas, matplotlib e jupyter" width="100%"></a></td>
+</tr>
+</table>
+
+<img src="assets/heatmap.svg" alt="mapa de calor de contribuições do github no último ano, com total, sequências, dia mais ativo, commits, pull requests, repositórios e estrelas" width="100%">
+
+<a href="https://www.linkedin.com/in/d-olivr"><img src="assets/contato-1.svg" alt="botão com ícone do linkedin: /in/d-olivr" width="33%"></a><a href="mailto:[SEU-EMAIL]"><img src="assets/contato-2.svg" alt="botão com ícone de carta: e-mail" width="33%"></a><a href="[URL-DO-PORTFOLIO]"><img src="assets/contato-3.svg" alt="botão portfólio" width="33%"></a>
+
+<img src="assets/rodape.svg" alt="barra de tarefas: agora é seguro desligar o computador" width="100%">
+
+</div>
