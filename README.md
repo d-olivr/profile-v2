@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="janela do bloco de notas com o nome d-olivr, estudante de ciência da computação na ufrrj" width="100%">
+<img src="assets/banner.svg" alt="janela do bloco de notas com ícone de mundo, o nome d-olivr, estudante de ciência da computação na ufrrj, e um pinguim digitando no computador" width="100%">
 
 <img src="https://komarev.com/ghpvc/?username=d-olivr&label=VISITAS&color=98B850&style=for-the-badge" alt="contador de visitas do perfil">
 
@@ -12,7 +12,9 @@
 
 <img src="assets/tecnologias.svg" alt="área de trabalho com ícones: python, go, c, java, html, css, javascript, pandas, numpy, power bi, scikit-learn, pytorch, langchain, keras, docker, git, sql, mysql, databricks" width="100%">
 
-<img src="assets/jornada.svg" alt="marcos importantes: graduação, iniciação científica, certificação oracle one g9 data science, estágio em dados (atual), certificação aws e formatura" width="100%">
+<img src="assets/jornada.svg" alt="marcos importantes, com o clippy ao lado: graduação, iniciação científica, estágio em dados (atual) e formatura" width="100%">
+
+<img src="assets/certificacoes.svg" alt="certificações: oracle one tech foundation g9 data science (concluída) e aws cloud practitioner (em preparação)" width="100%">
 
 <table align="center">
 <tr>
