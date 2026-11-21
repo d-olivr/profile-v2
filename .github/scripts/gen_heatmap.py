@@ -23,7 +23,7 @@ QUERY = ("query($login:String!){user(login:$login){"
          "contributionsCollection{totalCommitContributions totalPullRequestContributions contributionCalendar{"
          "totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}")
 LV = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-COLORS = ['#DDE3CF', '#C9E09A', '#98B850', '#60B080', '#2E6B4A']  # nivel 0..4
+COLORS = ['#E6DCC4', '#C9E09A', '#98B850', '#60B080', '#2E6B4A']  # nivel 0..4
 PITCH, BLK = 15, 13
 SWEEP = 21  # segundos por varredura
 
@@ -92,7 +92,7 @@ def render(total, weeks, extra, user='d-olivr'):
     best_run, cur, (bday, bcnt) = stats(weeks)
     bd = '%s/%s' % (bday[8:10], bday[5:7])
     W, H = 880, 284
-    s, cy = window(10, 8, 860, 268, "MAPA DE CALOR DE CONTRIBUIÇÕES", ["File", "Edit", "View", "Help"])
+    s, cy = window(10, 8, 860, 268, "MAPA DE CALOR DE CONTRIBUIÇÕES", ["File", "Edit", "View", "Help"], tb='B')
     s += T(18, 63, "desfragmentando contribuições de %s... (1 bloco = 1 dia)" % user, 12)
     gw = cols * PITCH - (PITCH - BLK)
     sx, sy, sw, sh = 14, 70, 852, 123

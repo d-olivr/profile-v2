@@ -142,12 +142,75 @@ def tile(x, y, sz, code, fill, sc=None):
     return s + ptext(code, x + int((sz - w) / 2), y + int((sz - h) / 2), sc, P['ink'])
 
 
-def window(x, y, w, h, title, menu=None, buttons=True):
+TB = {'A': '#AFC975', 'B': '#66B084'}
+
+
+TITLE_ICON = {'D-OLIVR - BLOCO DE NOTAS': 'globe', 'TECH STACK': 'gear'}
+
+
+def titleicon(kind, x, y):
+    """icone 14x14 da barra de titulo (mundo, engrenagem, pasta), com contorno e sombreado."""
+    c = 6.5
+    mask, shade = set(), None
+    if kind == 'globe':
+        for yy in range(14):
+            for xx in range(14):
+                if (xx - c) ** 2 + (yy - c) ** 2 <= 6.7 ** 2:
+                    mask.add((xx, yy))
+
+        def shade(xx, yy):
+            land = ((xx - 5) / 2.7) ** 2 + ((yy - 5) / 2.3) ** 2 <= 1 or ((xx - 9) / 2.1) ** 2 + ((yy - 9) / 2.7) ** 2 <= 1
+            dark = (xx - c) + (yy - c) > 5
+            if (xx, yy) in ((3, 3), (4, 3), (3, 4)):
+                return '#D6E6FA'
+            return ('#2A7A2A' if dark else '#4FA64F') if land else ('#1F3A8A' if dark else '#3A6FD8')
+    elif kind == 'gear':
+        for yy in range(14):
+            for xx in range(14):
+                dx, dy = xx - c, yy - c
+                r = (dx * dx + dy * dy) ** .5
+                tooth = (abs(dx) <= 1.3 and r <= 6.7) or (abs(dy) <= 1.3 and r <= 6.7) or (abs(dx - dy) <= 1.4 and r <= 6.7) or (abs(dx + dy) <= 1.4 and r <= 6.7)
+                if (r <= 4.7 or tooth) and r > 1.9:
+                    mask.add((xx, yy))
+
+        def shade(xx, yy):
+            t = (xx - c) + (yy - c)
+            return '#F8F8EE' if t < -4 else ('#A8A89A' if t < 3 else '#6E6E62')
+    else:
+        mask = {(xx, yy) for xx in range(1, 6) for yy in range(2, 4)} | {(xx, yy) for xx in range(1, 13) for yy in range(3, 12)}
+
+        def shade(xx, yy):
+            return '#FFF08A' if yy == 4 or (yy == 3 and xx < 6) else ('#B8901C' if yy >= 10 else '#F2D45C')
+    cells = {}
+    for (xx, yy) in mask:
+        edge = any((xx + dx, yy + dy) not in mask for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+        cells[(xx, yy)] = '#1E2018' if edge else shade(xx, yy)
+    out = ''
+    for yy in range(14):
+        xx = 0
+        while xx < 14:
+            col = cells.get((xx, yy))
+            if not col:
+                xx += 1
+                continue
+            e = xx
+            while cells.get((e, yy)) == col:
+                e += 1
+            out += R(x + xx, y + yy, e - xx, 1, col)
+            xx = e
+    return out
+
+
+def window(x, y, w, h, title, menu=None, buttons=True, tb='A', icon=None):
     """retorna (svg, y_do_conteudo). conteudo comeca em x+4."""
     s = raised(x, y, w, h)
-    s += '<rect x="%s" y="%s" width="%s" height="18" fill="url(#tg)"/>' % (n(x + 3), n(y + 3), n(w - 6))
+    s += R(x + 3, y + 3, w - 6, 18, TB[tb])
     ix = x + 6
-    s += R(ix, y + 6, 12, 12, P['dk']) + R(ix + 1, y + 7, 10, 10, P['hi']) + R(ix + 1, y + 7, 10, 3, P['d1'])
+    icon = icon or TITLE_ICON.get(title)
+    if icon:
+        s += titleicon(icon, x + 5, y + 5)
+    else:
+        s += R(ix, y + 6, 12, 12, P['dk']) + R(ix + 1, y + 7, 10, 10, P['hi']) + R(ix + 1, y + 7, 10, 3, P['d1'])
     s += ptext(title, x + 24, y + 8, 2, P['ink'])
     if buttons:
         cx = x + w - 22
@@ -180,10 +243,33 @@ def dly(i, d, total):
     return 'animation-delay:%gs' % round(v, 3)
 
 
+_WARM = [(0, (31, 24, 18)), (.18, (61, 47, 34)), (.55, (168, 149, 122)), (.78, (217, 205, 179)),
+         (.88, (240, 229, 206)), (.97, (255, 248, 232)), (1, (255, 252, 242))]
+
+
+def _warm_hex(m):
+    h = m.group(0)
+    r, g, b = int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)
+    if max(r, g, b) - min(r, g, b) > 16:
+        return h
+    l = (0.3 * r + 0.59 * g + 0.11 * b) / 255.0
+    for (l0, c0), (l1, c1) in zip(_WARM, _WARM[1:]):
+        if l <= l1:
+            t = (l - l0) / (l1 - l0)
+            return '#%02X%02X%02X' % tuple(int(round(a + (b2 - a) * t)) for a, b2 in zip(c0, c1))
+    return '#FFFCF2'
+
+
+def warm(svg):
+    """deixa brancos e cinzas neutros mais quentes (creme/bege), mantendo as cores de destaque."""
+    import re
+    return re.sub(r'#[0-9A-Fa-f]{6}\b', _warm_hex, svg)
+
+
 def doc(w, h, body, css, title, desc=''):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 %d %d" shape-rendering="crispEdges" '
+    return warm(('<svg xmlns="http://www.w3.org/2000/svg" width="100%%" viewBox="0 0 %d %d" shape-rendering="crispEdges" '
             'role="img" aria-label="%s"><title>%s</title><desc>%s</desc>%s<style>%s%s</style>%s</svg>\n') % (
-        w, h, escape(title), escape(title), escape(desc), DEFS, BASECSS, css, body)
+        w, h, escape(title), escape(title), escape(desc), DEFS, BASECSS, css, body))
 
 
 HG = ["kkkkkkkkkkk", "kwwwwwwwwwk", ".kwwwwwwwk.", "..kwwwwwk..", "...kwwwk...", "....kwk....", ".....k.....",

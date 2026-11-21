@@ -9,8 +9,17 @@ from pixelkit import *  # noqa: F401,F403
 import gen_heatmap  # noqa: E402
 from icons_data import ICONS  # noqa: E402
 from milestone_icons import icon as mil_icon, CSS as MIL_CSS  # noqa: E402
+import cozy  # noqa: E402
 
-OUT = pathlib.Path(__file__).resolve().parents[2] / 'assets'
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT = ROOT / 'assets'
+
+
+def gif(name, x, y, w, h):
+    """embute um gif animado (base64) no svg; sem recursos externos."""
+    import base64
+    b = base64.b64encode((ROOT / 'gifs' / name).read_bytes()).decode()
+    return '<image x="%s" y="%s" width="%s" height="%s" href="data:image/gif;base64,%s" preserveAspectRatio="xMidYMid meet"/>' % (x, y, w, h, b)
 USER = 'd-olivr'
 
 TECH = [("Python", "PY"), ("Go", "GO"), ("C", "C"), ("Java", "JV"), ("HTML", "H5"), ("CSS", "C3"), ("JavaScript", "JS"),
@@ -42,7 +51,7 @@ def typing():
 
     def pc(v):
         return '%.2f%%' % (v * u)
-    s, _ = window(10, 8, 860, 84, "PROMPT DE COMANDO")
+    s, _ = window(10, 8, 860, 84, "PROMPT DE COMANDO", tb='B')
     s += sunk(14, 29, 852, 59, '#0A0F08')
     s += '<text class="m" x="28" y="64" font-size="18" fill="%s" textLength="121" lengthAdjust="spacing">C:\\d-olivr&gt;</text>' % P['mint']
     css = BLINK + kf('vis', [("0%," + pc(24), "opacity:1"), (pc(24.1) + ",100%", "opacity:0")]) + '.v{animation:vis %ds linear infinite}' % TT
@@ -63,13 +72,14 @@ def typing():
 
 # ---------------------------------------------------------------- banner
 def banner():
-    s, cy = window(10, 8, 860, 234, "D-OLIVR - BLOCO DE NOTAS", ["File", "Edit", "Search", "Help"])
+    s, cy = window(10, 8, 860, 234, "D-OLIVR - BLOCO DE NOTAS", ["File", "Edit", "Search", "Help"], tb='A')
     s += sunk(14, 47, 852, 165, P['paper'])
     nm = '<text class="m" x="%d" y="%d" font-size="60" font-weight="700" fill="%s">d-olivr%s</text>'
     s += nm % (40, 112, P['lime'], '') + nm % (36, 108, P['d2'], '<tspan class="bkf">_</tspan>')
     s += T(36, 142, "oi! sou estudante de ciência da computação na ufrrj.", 14, P['ink'], True)
     s += T(36, 166, "gosto de criar soluções, entender como as coisas funcionam por dentro", 14, P['dk'])
     s += T(36, 188, "e unir criatividade e tecnologia. :)", 14, P['dk'])
+    s += gif('pinguim.gif', 664, 58, 190, 139)
     for x, w, t in ((14, 560, "Ln 1, Col 8"), (578, 140, "UTF-8"), (722, 144, "pt-BR")):
         s += panel(x, 216, w, 20) + T(x + 8, 230, t, 11.5)
     return doc(880, 250, s, BLINK + kf('bkf', [("0%,49%", "fill:%s" % P['d2']), ("50%,100%", "fill:transparent")]) + '.bkf{animation:bkf 1s steps(1) infinite}', "janela do bloco de notas com o nome d-olivr",
@@ -83,7 +93,7 @@ MON = ["kkkkkkkkkkkkkkkk", "kbbbbbbbbbbbbbbk", "kbkkkkkkkkkkkkbk", "kbkggggggggg
 
 
 def ficha():
-    s, _ = window(10, 8, 860, 256, "PROPRIEDADES DO SISTEMA")
+    s, _ = window(10, 8, 860, 256, "PROPRIEDADES DO SISTEMA", tb='A')
     for i, t in enumerate(("Desempenho", "Sobre")):
         x = 104 + i * 92
         s += raised(x, 36, 88, 19) + R(x + 2, 54, 84, 2, P['gray']) + T(x + 44, 50, t, 12, P['sh'], anchor='middle')
@@ -104,16 +114,18 @@ def ficha():
             s += T(282, y, b, 12)
     s += R(150, 196, 700, 1, P['sh']) + R(150, 197, 700, 1, P['hi'])
     s += T(160, 214, "copyright (c) d-olivr 2026. todos os direitos reservados ao café.", 10.5, P['sh'])
+    cz, czcss = cozy.corner(736, 120, 3)
+    s += cz
     for x, t in ((610, "OK"), (690, "Cancelar"), (770, "Aplicar")):
         s += raised(x, 229, 74, 22) + T(x + 37, 244, t, 12, anchor='middle')
-    return doc(880, 272, s, BLINK + PULSE, "janela propriedades do sistema com a ficha da d-olivr",
+    return doc(880, 272, s, BLINK + PULSE + czcss, "janela propriedades do sistema com a ficha da d-olivr",
                "nome d-olivr; ciência da computação na ufrrj; foco em dados, machine learning e engenharia; brasil")
 
 
 # ---------------------------------------------------------------- arsenal
 def arsenal():
     TT, STEP = 14, 0.3
-    s, _ = window(10, 8, 860, 396, "TECH STACK", ["File", "Edit", "View", "Help"])
+    s, _ = window(10, 8, 860, 396, "TECH STACK", ["File", "Edit", "View", "Help"], tb='B')
     css, idx = '', 0
     for gi, (cat, items) in enumerate(CATS):
         gx, gy = 24, 57 + gi * 80
@@ -137,7 +149,7 @@ def arsenal():
 # ---------------------------------------------------------------- tecnologias
 def tecnologias():
     TT = 17.1
-    s, _ = window(10, 8, 860, 248, "ÁREA DE TRABALHO")
+    s, _ = window(10, 8, 860, 248, "ÁREA DE TRABALHO", tb='A')
     s += sunk(14, 29, 852, 218, '#1B2B17')
     css = kf('hl', [("0%,5.2%", "opacity:1"), ("5.3%,100%", "opacity:0")]) + '.hl{animation:hl %gs linear infinite}' % TT
     cw = 85.2
@@ -266,21 +278,21 @@ def ic_cap():
 
 MICON = [ic_books(), ic_beaker(), ic_cert(), ic_monitor(), ic_cloud(), ic_cap()]
 
-MIL = [("[ANO]", ["início da", "graduação"], "done"), ("[ANO]", ["iniciação", "científica"], "done"),
-       ("[ANO]", ["oracle one tech", "foundation g9", "data science"], "done"),
-       ("2026", ["estágio em", "dados (deloitte)"], "now"), ("[ANO]", ["certificação", "aws practitioner"], "next"),
-       ("[ANO]", ["formatura", "(em breve)"], "next")]
+MIL = [("[ANO]", ["início da", "graduação"], "done", 0), ("[ANO]", ["iniciação", "científica"], "done", 1),
+       ("2026", ["estágio em", "dados (deloitte)"], "now", 3), ("[ANO]", ["formatura", "(em breve)"], "next", 5)]
 
 
 def jornada():
     TT, N, BX, BW = 12, 41, 176, 676
-    s, _ = window(10, 8, 860, 306, "MARCOS IMPORTANTES")
+    s, _ = window(10, 8, 860, 306, "MARCOS IMPORTANTES", tb='B')
     s += sunk(14, 29, 144, 241, '#DCDCCF')  # espaco reservado para um gif
+    cz, czcss = cozy.desk(20, 74, 3)
+    s += cz
     s += T(172, 52, "instalando a carreira de d-olivr...", 15, P['ink'], True)
     s += T(172, 72, "aguarde enquanto os marcos são carregados. isso pode levar alguns anos.", 12)
     s += sunk(BX, 88, BW, 24, P['paper'])
     x0 = BX + 11
-    css = PULSE + MIL_CSS
+    css = PULSE + MIL_CSS + czcss
     cw = BW / len(MIL)
     cur = [i for i, m in enumerate(MIL) if m[2] == 'now'][0]
     done = int((BX + cw * (cur + .5) - x0) / 16) + 1
@@ -291,10 +303,10 @@ def jornada():
         css += kf('g%d' % k, [("0%%,%.2f%%" % p, "opacity:0"), ("%.2f%%,88%%" % (p + 0.4), "opacity:1"), ("94%,100%", "opacity:0")])
         css += '.g%d{animation:g%d %ds linear infinite}' % (k, k, TT)
         s += '<g class="g%d">' % k + R(x0 + k * 16, 93, 14, 14, P['lime']) + R(x0 + k * 16, 93, 14, 3, P['l1']) + '</g>'
-    for i, (yr, lab, st) in enumerate(MIL):
+    for i, (yr, lab, st, ic) in enumerate(MIL):
         mx = int(BX + cw * (i + .5))
         cls = ' class="pulse"' if st == 'now' else ''
-        s += '<g%s>' % cls + mil_icon(i, mx - 32, 118, 2, st != 'next', st == 'next') + '</g>'
+        s += '<g%s>' % cls + mil_icon(ic, mx - 32, 118, 2, st != 'next', st == 'next') + '</g>'
         col = P['sh'] if st == 'next' else P['ink']
         s += T(mx, 204, yr, 13, col, True, 'middle', extra=cls)
         for j, l in enumerate(lab):
@@ -309,7 +321,34 @@ def jornada():
         else:
             s += T(x + 42, 300, t, 12, anchor='middle')
     return doc(880, 324, s, css, "marcos importantes: barra de progresso da jornada e marcos da carreira",
-               "marcos: início da graduação, iniciação científica, oracle one tech foundation g9 data science, estágio em dados (atual), certificação aws, formatura")
+               "marcos: início da graduação, iniciação científica, estágio em dados (atual), formatura")
+
+
+# ---------------------------------------------------------------- certificacoes
+CERTS = [dict(icon=2, lines=["oracle one tech foundation g9", "data science"], st=("concluída", "done"), yr="[ANO]"),
+         dict(icon=4, lines=["aws cloud practitioner", "(clf-c02)"], st=("em preparação...", "next"), yr="previsto: [ANO]")]
+
+
+def certificacoes():
+    s, _ = window(10, 8, 860, 190, "CERTIFICAÇÕES", tb='A')
+    css = kf('pop', [("0%", "opacity:0;transform:scale(.94)"), ("100%", "opacity:1;transform:scale(1)")]) + PULSE + MIL_CSS
+    for i, c in enumerate(CERTS):
+        gx, gy = 24 + i * 420, 40
+        css += '.cp%d{animation:pop .5s ease-out both;animation-delay:%gs}' % (i, i * 0.3)
+        txt, kind = c['st']
+        dim = kind == 'next'  # ainda nao conquistada: card apagado
+        g = sunk(gx, gy, 412, 120, '#EAEAE0' if dim else P['paper']) + etched(gx + 8, gy + 8, 396, 104)
+        g += mil_icon(c['icon'], gx + 24, gy + 28, 2, not dim, dim)
+        for j, l in enumerate(c['lines']):
+            col = P['sh'] if dim else (P['ink'] if j == 0 else P['dk'])
+            g += T(gx + 108, gy + 46 + j * 20, l, 15 if j == 0 else 13, col, j == 0)
+        dot = '#B5B5A8' if dim else (P['mint'] if kind == 'now' else P['lime'])
+        g += R(gx + 108, gy + 79, 9, 9, dot, ' class="pulse"' if kind == 'now' else '')
+        g += T(gx + 124, gy + 88, txt, 12, P['sh'] if dim else P['d2'], not dim) + T(gx + 108, gy + 104, c['yr'], 11.5, '#A8A89A' if dim else P['sh'])
+        s += '<g class="pop cp%d">%s</g>' % (i, g)
+    s += panel(14, 172, 852, 22) + T(22, 187, "2 certificações · 1 concluída, 1 em preparação", 11.5)
+    return doc(880, 210, s, css, "certificações: oracle one tech foundation g9 data science e aws cloud practitioner",
+               "oracle one tech foundation g9 - data science (concluída); aws cloud practitioner (em preparação)")
 
 
 # ---------------------------------------------------------------- projetos
@@ -336,7 +375,7 @@ PROJ = [
 def projeto(i):
     p, TT = PROJ[i], 16
     d = dly(i, 4, TT)
-    s, _ = window(6, 6, 418, 224, p['name'].upper())
+    s, _ = window(6, 6, 418, 224, p['name'].upper(), tb='ABBA'[i], icon='folder')
     s += T(16, 44, "endereço", 11, P['sh']) + sunk(70, 30, 340, 20, P['paper']) + T(76, 44, p['path'], 11, P['dk'], cls='m')
     s += sunk(12, 54, 406, 138, P['paper']) + T(24, 74, p['tag'], 12, P['d2'], True)
     cx, cy = 24, 84
@@ -415,7 +454,7 @@ def contato(k):
     maps = [(li, {'k': P['ink'], 'g': P['lime'], 'w': P['hi']}, 8),
             (em, {'k': P['ink'], 'g': P['l1']}, 12),
             (pf, {'k': P['ink'], 'm': P['mint'], 'w': P['hi']}, 9)]
-    s, _ = window(6, 6, 888, 134, "ENVIAR PARA...")
+    s, _ = window(6, 6, 888, 134, "ENVIAR PARA...", tb='A')
     s += T(450, 54, "para onde você quer enviar uma mensagem?", 13, anchor='middle')
     css = kf('up', [("0%,10%", "opacity:1"), ("10.1%,15%", "opacity:0"), ("15.1%,100%", "opacity:1")]) + \
         kf('dn', [("0%,10%", "opacity:0"), ("10.1%,15%", "opacity:1"), ("15.1%,100%", "opacity:0")]) + \
@@ -439,6 +478,7 @@ def rodape():
     s = R(0, 0, 880, 76, '#000000')
     s += '<text class="m" x="440" y="40" font-size="18" fill="%s" text-anchor="middle" textLength="396" lengthAdjust="spacing">agora é seguro desligar o computador</text>' % P['lime']
     s += T(440, 62, "obrigada por passar por aqui :)", 12, P['mint'], anchor='middle', cls='m')
+    s += cozy.plant(28, 36, 3) + cozy.plant(824, 36, 3)
     s += raised(0, 80, 880, 40)
     s += raised(4, 85, 78, 30) + R(12, 92, 7, 7, P['d1']) + R(20, 92, 7, 7, P['mint']) + R(12, 100, 7, 7, P['lime']) + R(20, 100, 7, 7, P['tb2'])
     s += T(32, 106, "Iniciar", 13, P['dk'], True)
@@ -453,7 +493,7 @@ def rodape():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     files = {'typing.svg': typing(), 'banner.svg': banner(), 'ficha.svg': ficha(), 'arsenal.svg': arsenal(),
-             'tecnologias.svg': tecnologias(), 'jornada.svg': jornada(), 'rodape.svg': rodape()}
+             'tecnologias.svg': tecnologias(), 'jornada.svg': jornada(), 'certificacoes.svg': certificacoes(), 'rodape.svg': rodape()}
     for i in range(4):
         files['projeto-%d.svg' % (i + 1)] = projeto(i)
     for k in range(3):

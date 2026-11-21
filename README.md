@@ -12,25 +12,20 @@
 
 <img src="assets/tecnologias.svg" alt="área de trabalho com ícones: python, go, c, java, html, css, javascript, pandas, numpy, power bi, scikit-learn, pytorch, langchain, keras, docker, git, sql, mysql, databricks" width="100%">
 
-<img src="assets/jornada.svg" alt="marcos importantes, com o clippy ao lado: graduação, iniciação científica, estágio em dados (atual) e formatura" width="100%">
+<img src="assets/jornada.svg" alt="marcos importantes, com uma mesinha cozy ao lado: graduação, iniciação científica, estágio em dados (atual) e formatura" width="100%">
 
 <img src="assets/certificacoes.svg" alt="certificações: oracle one tech foundation g9 data science (concluída) e aws cloud practitioner (em preparação)" width="100%">
 
- <div align="center">
-  <a href="https://github.com/d-olivr/[REPO-TUTOR-INTELIGENTE]">
-    <img src="assets/projeto-1.svg" width="49%" alt="Projeto Tutor Inteligente">
-  </a>
-  <a href="https://github.com/d-olivr/[REPO-TELECOM-X]">
-    <img src="assets/projeto-2.svg" width="49%" alt="Projeto Telecom X">
-  </a>
-  <br>
-  <a href="https://github.com/d-olivr/[REPO-STEAM-ANALISIS]">
-    <img src="assets/projeto-3.svg" width="49%" alt="Projeto Steam Analisis">
-  </a>
-  <a href="https://github.com/d-olivr/[REPO-ALURASTORE]">
-    <img src="assets/projeto-4.svg" width="49%" alt="Projeto AluraStore">
-  </a>
-</div>
+<table align="center">
+<tr>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-TUTOR-INTELIGENTE]"><img src="assets/projeto-1.svg" alt="projeto tutor inteligente: iniciação científica com dados do sigaa/ufrrj em python, scikit-learn, pandas e google colab" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-TELECOM-X]"><img src="assets/projeto-2.svg" alt="projeto telecom x: análise e modelagem preditiva de churn em python, pandas, scikit-learn, matplotlib e seaborn" width="100%"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-STEAM-ANALISIS]"><img src="assets/projeto-3.svg" alt="projeto steam analisis: atributos de jogos associados a avaliações positivas em python, pytorch e keras" width="100%"></a></td>
+<td width="50%"><a href="https://github.com/d-olivr/[REPO-ALURASTORE]"><img src="assets/projeto-4.svg" alt="projeto alurastore: desempenho de 4 lojas em python, pandas, matplotlib e jupyter" width="100%"></a></td>
+</tr>
+</table>
 
 <img src="assets/heatmap.svg" alt="mapa de calor de contribuições do github no último ano, com total, sequências, dia mais ativo, commits, pull requests, repositórios e estrelas" width="100%">
 
