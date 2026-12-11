@@ -1,4 +1,4 @@
-name: atualizar heatmap
+name: "chore: atualizar heatmap"
 
 on:
   schedule:
