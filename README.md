@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="janela do bloco de notas com ícone de mundo, o nome d-olivr, estudante de ciência da computação na ufrrj, e um pinguim digitando no computador" width="100%">
 
-<img src="https://komarev.com/ghpvc/?username=d-olivr&label=VISITAS&color=98B850&style=for-the-badge" alt="contador de visitas do perfil">
+<!--img src="https://komarev.com/ghpvc/?username=d-olivr&label=VISITAS&color=98B850&style=for-the-badge" alt="contador de visitas do perfil"-->
 
 <img src="assets/typing.svg" alt="prompt de comando digitando e apagando frases de apresentação da d-olivr" width="100%">
 
